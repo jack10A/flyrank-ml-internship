@@ -19,6 +19,14 @@ RAW = ROOT / "data/raw/content_refresh_anonymized.csv"
 QUEUE = ROOT / "outputs/refresh_queue_sample.csv"
 REPORT = ROOT / "outputs/model_report.md"
 
+for _path in (RAW, QUEUE, REPORT):
+    if not _path.exists():
+        st.error(
+            f"Missing pipeline artifact: `{_path.relative_to(ROOT)}`. This dashboard reads the "
+            "committed outputs; run the pipeline first, then reload."
+        )
+        st.stop()
+
 ACTION_LABEL = {
     "refresh_and_review_ctr": "Refresh + review CTR",
     "refresh_and_review_engagement": "Refresh + review engagement",
